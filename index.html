@@ -8,14 +8,12 @@
   <meta property="og:url" content="https://vadas-tarjetas.github.io/BodaBNA/" />
   <meta property="og:title" content="Pato &amp; Edu · 10 años de casados" />
   <meta property="og:description" content="Tu entrada para la noche de Pato &amp; Edu. Festejamos diez años de casados." />
-  <meta property="og:image" content="https://vadas-tarjetas.github.io/BodaBNA/entrada-pato-edu.jpg" />
-  <link rel="icon" type="image/png" sizes="192x192" href="favicon.png" />
+  <meta property="og:image" content="https://vadas-tarjetas.github.io/BodaBNA/entrada-pato-edu.webp" />
+  <link rel="icon" type="image/webp" href="favicon.webp" />
   <link rel="icon" href="favicon.ico" sizes="any" />
-  <link rel="apple-touch-icon" href="apple-touch-icon.png" />
-</head>
+  <link rel="apple-touch-icon" href="apple-touch-icon.webp" />
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pato & Edu · 10 años de casados</title>
 <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--noche:#0b0620;--vio:#2a0a5e;--mag:#ff2e9a;--cian:#22e5ff;--oro:#f5c542;--crema:#fff6e0}
@@ -145,7 +143,7 @@ button{font:inherit;cursor:pointer}
   <div class="cont">
     <p class="titulo" style="margin-bottom:6px">10 años de casados</p>
     <div style="position:relative;margin:10px 0 20px">
-      <img src="portada.jpg" alt="Patricia y Alfredo" onerror="this.parentElement.style.display='none'" style="width:min(250px,66vw);border-radius:14px;display:block;border:3px solid var(--mag);box-shadow:0 0 26px rgba(255,46,154,.7),0 0 60px rgba(34,229,255,.3)">
+      <img src="portada.webp" alt="Patricia y Eduardo" onerror="this.parentElement.style.display='none'" style="width:min(250px,66vw);border-radius:14px;display:block;border:3px solid var(--mag);box-shadow:0 0 26px rgba(255,46,154,.7),0 0 60px rgba(34,229,255,.3)">
     </div>
     <h2 class="nombres"><span data-k="novia"></span><br><i>y</i><br><span data-k="novio"></span></h2>
     <p class="chico" style="margin-top:8px" data-k="completos"></p>
@@ -225,11 +223,11 @@ button{font:inherit;cursor:pointer}
   <div class="cont">
     <h3 class="nombres" style="font-size:clamp(2.4rem,10vw,3.6rem)">Nuestra historia</h3>
     <div class="gal">
-      <div><img src="portada.jpg" alt="" onerror="this.remove()"></div>
-      <div><img src="foto2.jpg" alt="" onerror="this.remove()"></div>
-      <div><img src="foto3.jpg" alt="" onerror="this.remove()"></div>
-      <div><img src="foto4.jpg" alt="" onerror="this.remove()"></div>
-      <div><img src="foto5.jpg" alt="" onerror="this.remove()"></div>
+      <div><img src="portada.webp" alt="" onerror="this.remove()"></div>
+      <div><img src="foto2.webp" alt="" onerror="this.remove()"></div>
+      <div><img src="foto3.webp" alt="" onerror="this.remove()"></div>
+      <div><img src="foto4.webp" alt="" onerror="this.remove()"></div>
+      <div><img src="foto5.webp" alt="" onerror="this.remove()"></div>
     </div>
   </div>
 </section>
@@ -289,7 +287,7 @@ const CFG={
   salon:'Casa Paradiso',               // nombre del salón (opcional)
   mapa:'https://www.google.com/maps/search/Casa%20Paradiso/@-26.736055374145508,-65.23405456542969,17z?hl=es',
   direccion:'Maipú · Ruta 9 - km 1305',
-  whatsapp:'5493810000000',            // CAMBIAR: número para confirmar asistencia
+  whatsapp:'5493814128215', // Numero de confirmaciones
   alias:'Aniversario.bna',
   cbu:'0110510030051022426265'
 };
@@ -363,10 +361,13 @@ const ps=Array.from({length:36},()=>({x:Math.random()*W,y:Math.random()*H,r:Math
 
 /* ═══ WHATSAPP Y ALIAS ═══ */
 function rsvp(){
-  const g=id=>document.getElementById(id).value.trim();
-  if(!g('r-n')){alert('Escribí tu nombre');return;}
-  const m=`🪩 *Confirmación · 10 años de casados de ${CFG.pareja}*\n\n👤 *Nombre:* ${g('r-n')}\n👥 *Personas:* ${g('r-c')||'1'}\n🍽️ *Menú:* ${g('r-d')||'Sin restricciones'}\n🎵 *Canción:* ${g('r-s')||'—'}\n\n¡Ahí estaré bailando!`;
-  window.open('https://wa.me/'+CFG.whatsapp+'?text='+encodeURIComponent(m),'_blank');
+  const nombre=document.getElementById('r-n').value.trim();
+  const cancion=document.getElementById('r-s').value.trim();
+  if(!nombre){alert('Escribí tu nombre');document.getElementById('r-n').focus();return;}
+  const numero=String(CFG.whatsapp).replace(/[^0-9]/g,'');
+  if(!numero || numero==='5493810000000'){alert('El número de WhatsApp para confirmar todavía no está configurado.');return;}
+  const m=`🪩 *Confirmación · 10 años de casados de ${CFG.pareja}*\n\n👤 *Nombre:* ${nombre}\n🎵 *Canción:* ${cancion||'—'}\n\n¡Ahí estaré bailando!`;
+  window.location.href='https://wa.me/'+numero+'?text='+encodeURIComponent(m);
 }
 function copiar(v){
   const ok=()=>{const e=document.getElementById('ok');e.style.display='block';setTimeout(()=>e.style.display='none',3000)};
